@@ -1,7 +1,7 @@
 import sqlite3
 
-class User_Model:
-    def __init__(self, db) -> None:
+class UserModel:
+    def __init__(self, db: sqlite3.Connection) -> None:
         self.db = db
 
 
