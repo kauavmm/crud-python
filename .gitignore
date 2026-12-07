@@ -1,3 +1,6 @@
-/venv/
+venv/
 database/__pycache__
 models/__pycache__
+controllers/__pycache__
+views/__pycache__
+database/users.db
