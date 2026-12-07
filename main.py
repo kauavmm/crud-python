@@ -1,53 +1,40 @@
 from database.database import Database
 from models.user_model import UserModel
+from controllers.user_controller import UserController
 
 
 def main() -> None:
     conexao = Database("database/users.db")
     conexao.criar_tabela()
     user_model = UserModel(conexao.db)
+    user_controller = UserController(user_model)
 
-    """ 
-    nome = 'Kauã'
-    idade = 22
-    telemovel = '123123123'
-    user_model.criar(nome, idade, telemovel) 
-    """
+    user_controller.criar_usuario('Kenize', '42', '456456456')
 
-    usuarios = user_model.listar()
+    usuarios = user_controller.listar_usuarios()
     for user in usuarios:
         print(f"Usuário N. {user["id"]}")
         print(f"Nome do Usuário: {user["nome"]}")
         print(f"Idade do Usuário: {user["idade"]}")
-        print(f"Telemóvel do Usuário: {user["telemovel"]}\n")
+        print(f"Telemóvel do Usuário: {user["telemovel"]}")
+        print(f"Criado em: {user["create_at"]}")
+        print(f"Atualizado em: {user["update_at"]}\n")
 
-    usuario = user_model.buscar_por_id(1)
+    usuario = user_controller.buscar_usuario('2')
     if usuario is not None:
         print(f"O nome do usuário N. {usuario["id"]} é {usuario["nome"]}")
 
-    usuario = user_model.buscar_por_id(4)
+    usuario = user_controller.buscar_usuario('8')
     if usuario is None:
         print(f"Não tem usuário com esse ID.\n")
 
-    if user_model.atualizar('Vera', 50, '321321321', 2):
-        print(f"Usuário N. 2 atualizado com sucesso!\n")
+    if user_controller.atualizar_usuario('Kenize', '42', '111111111', 3):
+        print(f"Usuário N. 3 atualizado com sucesso!\n")
 
-    if user_model.atualizar('Carlos', 55, '987654321', 4):
-        print(f"Usuário N. 4 atualizado com sucesso!\n")
+    if user_controller.deletar_usuario(1):
+        print(f"Usuário N. 1 deletado com sucesso!\n")
     else:
-         print("Usuário não existe no banco de dados.\n")
-
-    if user_model.deletar(3):
-        print(f"Usuário N. 3 deletado com sucesso!\n")
-    else:
-        print("Não existe usuário com ID=3.")
-
-    usuarios = user_model.listar()
-    for user in usuarios:
-        print(f"Usuário N. {user["id"]}")
-        print(f"Nome do Usuário: {user["nome"]}")
-        print(f"Idade do Usuário: {user["idade"]}")
-        print(f"Telemóvel do Usuário: {user["telemovel"]}\n")
+        print("Não existe usuário com ID=1.")
 
     conexao.desconectar()
 
